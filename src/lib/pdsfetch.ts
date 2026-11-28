@@ -224,7 +224,7 @@ const identityResolve = async (did: At.Did) => {
 const blueskyHandleFromDid = async (did: At.Did) => {
   const doc = await identityResolve(did);
   if (doc.alsoKnownAs) {
-    const handleAtUri = doc.alsoKnownAs.find((url) => url.startsWith("at://"));
+    const handleAtUri = doc.alsoKnownAs.find((url: string) => url.startsWith("at://"));
     const handle = handleAtUri?.split("/")[2];
     if (!handle) {
       return "Handle not found";
